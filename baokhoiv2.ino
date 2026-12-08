@@ -9,6 +9,7 @@ const int Nguong_khoi = 700;
 const int Nguong_khoang = 10;
 int warnInterval = 3000;
 unsigned long prevMillis = 0;
+unsigned long prevMillis1 = 0;
 int anaKhoi;
 long digDistKhoang;
 LiquidCrystal_I2C lcd(0x27, 16, 2);
@@ -68,9 +69,10 @@ void loop() {
   else {
     tatCanhBao();
   }
-  readKhoi();
-  readKhoangCach();
-  delay(1000);
+  if (currentMillis - prevMillis1 >= warnInterval){
+    readKhoi();
+    readKhoangCach();
+  }
 }
 
 
