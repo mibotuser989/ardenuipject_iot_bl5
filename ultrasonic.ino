@@ -21,5 +21,5 @@ long readKhoangCach() {
     Serial.println(distanceInCm);
     Serial.print("Thoi gian xung ");
     Serial.println(timeInMicro);
-    return distanceInCm;
+    return distanceInCm;  
 }

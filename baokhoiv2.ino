@@ -7,9 +7,11 @@ const int relayPin = 6;
 const int buzzPin = 5;
 const int Nguong_khoi = 700;
 const int Nguong_khoang = 10;
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+int warnInterval = 3000;
+unsigned long prevMillis = 0;
 int anaKhoi;
 long digDistKhoang;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
 void hienThiLCD(int khoi, long khoangCach) {
   lcd.setCursor(0, 0);
   lcd.print("Khoi: ");
@@ -26,7 +28,7 @@ void batCanhBao(){
   digitalWrite(warnStateLedPin, HIGH);
   digitalWrite(normalStateLedPin, LOW);
   digitalWrite(relayPin, HIGH);
-  tone(buzzPin, 300, 3000 );
+  tone(buzzPin, 330, 3000 );
 }
 
 void tatCanhBao(){
@@ -52,13 +54,16 @@ void setup() {
 }
 
 void loop() {
+  unsigned long currentMillis = millis();
   anaKhoi = readKhoi();
   digDistKhoang = readKhoangCach();
   hienThiLCD(anaKhoi, digDistKhoang);
   if (anaKhoi > Nguong_khoi && digDistKhoang < Nguong_khoang) {
-    Serial.println("PHAT HIEN NGUOI HUT THUOC!!!!");
-    batCanhBao();
-    delay(3000);
+    if (currentMillis - prevMillis >= warnInterval){
+      prevMillis = currentMillis;
+      batCanhBao();
+      Serial.println("PHAT HIEN NGUOI HUT THUOC!!!!");
+    }
   }
   else {
     tatCanhBao();
