@@ -19,7 +19,5 @@ long readKhoangCach() {
     distanceInCm = timeInMicro/29/2; //lấy v là 0.034 cm/us
     Serial.print("khoang cach ");
     Serial.println(distanceInCm);
-    Serial.print("Thoi gian xung ");
-    Serial.println(timeInMicro);
     return distanceInCm;  
 }
